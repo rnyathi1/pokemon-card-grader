@@ -1,0 +1,37 @@
+# Top-level run config. Compose with configs/model/*.yaml and configs/data/*.yaml.
+project_name: pokemon-card-grader
+seed: 42
+device: cuda          # cuda | mps | cpu
+
+defaults:
+  model: grader_baseline
+  data: cards_v1
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  external_dir: data/external
+  model_dir: models
+  output_dir: outputs
+
+training:
+  epochs: 30
+  batch_size: 16
+  num_workers: 4
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  early_stopping_patience: 5
+  checkpoint_metric: val/mae      # lower is better
+  amp: true
+
+evaluation:
+  metrics: [mae, rmse, exact_match, within_one_grade]
+  save_predictions: true
+
+logging:
+  backend: none      # none | wandb | tensorboard
+  log_every_n_steps: 25

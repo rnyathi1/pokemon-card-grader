@@ -1,0 +1,16 @@
+# Standalone surface-defect model (scratches, print lines, whitening).
+name: surface_cnn
+
+backbone: efficientnet_b0
+pretrained: true
+in_channels: 3
+input_size: [384, 384]
+num_outputs: 1
+dropout: 0.3
+loss: smooth_l1
+
+tiling:
+  enabled: true          # score high-res tiles and aggregate
+  tile_size: 256
+  stride: 192
+  aggregation: mean      # mean | min | percentile

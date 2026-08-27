@@ -1,0 +1,30 @@
+# Synthetic/augmented set for pretraining: clean scans with simulated wear.
+name: cards_synthetic
+
+source:
+  raw_glob: "data/external/**/*.{jpg,png}"
+  labels_csv: null          # labels are generated alongside the damage sim
+
+split:
+  strategy: random
+  train: 0.9
+  val: 0.1
+  test: 0.0
+  seed: 42
+
+preprocess:
+  warp_to_size: [750, 1050]
+  normalize: imagenet
+
+synthesis:
+  offset_centering: true    # shift the crop to induce known centering ratios
+  max_offset_ratio: 0.12
+  scratches:
+    enabled: true
+    count: [0, 12]
+  whitening:
+    enabled: true
+    edge_width_px: [1, 6]
+  corner_wear:
+    enabled: true
+    radius_px: [0, 10]

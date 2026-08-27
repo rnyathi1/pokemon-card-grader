@@ -1,0 +1,27 @@
+name: cards_v1
+
+source:
+  raw_glob: "data/raw/**/*.{jpg,jpeg,png,tif}"
+  labels_csv: "data/raw/labels.csv"   # columns: image_id,grade,centering,surface,corners,edges
+
+split:
+  strategy: random       # random | by_card | by_set
+  train: 0.7
+  val: 0.15
+  test: 0.15
+  seed: 42
+
+preprocess:
+  warp_to_size: [750, 1050]
+  denoise: false
+  normalize: imagenet
+
+augment:
+  train:
+    horizontal_flip: 0.0     # cards are not left/right symmetric — keep off
+    rotate_degrees: 3
+    brightness: 0.15
+    contrast: 0.15
+    jpeg_quality: [70, 100]
+    gaussian_noise_std: 0.01
+  eval: {}
