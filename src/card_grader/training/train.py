@@ -1,6 +1,6 @@
 """Training entrypoint.
 
-    python -m card_grader.training.train --config default
+python -m card_grader.training.train --config default
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Evaluate a trained checkpoint on a held-out split.
 
-    python -m card_grader.training.evaluate --checkpoint models/best.pt
+python -m card_grader.training.evaluate --checkpoint models/best.pt
 """
 
 from __future__ import annotations

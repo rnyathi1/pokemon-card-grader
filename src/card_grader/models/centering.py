@@ -26,9 +26,9 @@ DEFAULT_THRESHOLDS: dict[float, float] = {
 class CenteringResult:
     """Per-axis centering ratios and the resulting sub-score."""
 
-    horizontal: float      # wider / (left + right), in [0.5, 1.0]
-    vertical: float        # wider / (top + bottom), in [0.5, 1.0]
-    score: float           # 1-10 centering sub-score
+    horizontal: float  # wider / (left + right), in [0.5, 1.0]
+    vertical: float  # wider / (top + bottom), in [0.5, 1.0]
+    score: float  # 1-10 centering sub-score
 
     @property
     def worst_axis(self) -> str:
@@ -69,7 +69,10 @@ def measure_centering(
     return CenteringResult(horizontal=horizontal, vertical=vertical, score=score)
 
 
-def find_inner_frame(card: np.ndarray, search_margin_px: int = 60) -> tuple[float, float, float, float]:
+def find_inner_frame(
+    card: np.ndarray,
+    search_margin_px: int = 60,
+) -> tuple[float, float, float, float]:
     """Locate the inner art frame and return `(left, right, top, bottom)` border widths.
 
     Expects an already-warped, card-only image.

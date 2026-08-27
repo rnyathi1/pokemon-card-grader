@@ -1,6 +1,6 @@
 """End-to-end inference: photo in, `GradeReport` out.
 
-    python -m card_grader.inference.predict card.jpg
+python -m card_grader.inference.predict card.jpg
 """
 
 from __future__ import annotations

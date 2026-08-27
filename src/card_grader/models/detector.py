@@ -16,7 +16,7 @@ import numpy as np
 class Detection:
     """A detected card: its four corners (TL, TR, BR, BL) and a confidence."""
 
-    quad: np.ndarray          # shape (4, 2), float
+    quad: np.ndarray  # shape (4, 2), float
     confidence: float
     method: str
 

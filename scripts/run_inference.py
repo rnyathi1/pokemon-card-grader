@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Grade one or more card images from the command line.
 
-    python scripts/run_inference.py card.jpg
-    python scripts/run_inference.py data/raw/*.jpg --json out.json
+python scripts/run_inference.py card.jpg
+python scripts/run_inference.py data/raw/*.jpg --json out.json
 """
 
 from __future__ import annotations

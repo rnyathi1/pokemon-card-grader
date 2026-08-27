@@ -18,7 +18,7 @@ from torch import nn
 class SurfaceResult:
     """Surface sub-score plus an optional per-tile defect heatmap."""
 
-    score: float                       # 1-10
+    score: float  # 1-10
     heatmap: np.ndarray | None = None
 
 
